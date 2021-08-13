@@ -76,3 +76,16 @@ HTML의 Form을 사용해서 클라이언트에서 서버로 데이터를 전송
 * HTTP 메세지 바디의 데이터를 InputStream을 사용해서 직접 읽을수 있다. 
 
 
+## HTTP 요청 데이터- API 메세지 바디 -JSON
+HTTP API에서 주로 사용하는 JSON 형식으로 데이터를 전달
+
+### JSON 형식 전송
+* POST http://localhost:8080/request-body-json
+* content-type: application/json
+* message body: {"username": "hello","age":20}
+* 결과 messageBody={"username": "hello","age":20}  
+
+> 참고  
+> JSON 결과를 파싱해서 사용할 수 있는 자바 객체로 변환하려면 Jackson,Gson같은 JSON 변환라이브러리를 추가해서 사용해야한다.  
+스프링 부트로 Spring MVC를 선택하면 기본으로 Jackson 라브라리 ObjectMapper를 함께 제공
+## HttpServletResponse-기본 사용법
