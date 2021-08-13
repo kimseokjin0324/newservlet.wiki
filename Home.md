@@ -98,6 +98,7 @@ HTTP 응답 메세지 생성
 
 > 편의기능 제공  
 > * Context-Type,쿠키,Redirect
+![](https://ifh.cc/g/inyVPu.png)  
 
 ***
 
