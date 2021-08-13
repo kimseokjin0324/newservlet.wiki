@@ -1,0 +1,78 @@
+# 2021/08/07
+![](https://ifh.cc/g/Qp5Ggv.png)  
+쿼리파라미터를 서블릿은 편하게 읽도록 지원해줌 ->request.getParameter("~")
+
+## HttpServletRequest- 개요
+### HttpServletRequest 역할
+HTTP 요청 메세지를 개발자가 직접 파싱해서 사용해도 되지만, 매우불편  
+서블릿은 개발자가 HTTP 요청 메세지를 편리하게 사용할 수 있도록 개발자 대신에 HTTP 요청 메세지를 파싱한다. 그리고 그 결과를 HttpServletRequest 객체에 담아서 제공함
+
+HttpServletRequest를 사용하면 다음과 같은 HTTP요청 메세지를 편리하게 조회할 수 있다.  
+![](https://ifh.cc/g/RDMJiD.png)  
+* START LINE
+   - HTTP 메소드
+   - URL
+   - 쿼리 스트링
+   - 스키마,프로토콜
+* 헤더
+   - 헤더 조회
+* 바디
+   - form 파라미터 형식 조회
+   - message body 데이터 직접 조회
+HttpServeletRequest 객체는 추가로 여러가지 부가기능도 함께 제공함
+
+![](https://ifh.cc/g/K5tKCA.png)   
+
+## Http 요청 데이터- 개요
+HTTP 요청 메세지를 통해 클라이언트에서 서버로 데이터를 전달하는 방법
+
+주로 다음 3가지 방법을 사용
+* GET-쿼리 파라미터
+   - /url?username=hello&age=20
+   - 메세지바디 없이,URL의 쿼리 파라미터에 데이터를 포함해서 전달
+   - 예) 검색, 필터, 페이징등에서 많이 사용하는 방식
+* POST-HTML Form
+   - content-type:application/x-www-form-urlencoded
+   - 메세지 바디에 쿼리 파라미터 형식으로 전달 username=hello&age=20
+   - 예) 회원 가입, 상품 주문, HTML Form 사용
+* HTTP message body에 데이터를 직접 담아서 사용
+   - HTTP API(REST API)에서 주로 사용, JSON,XML,TEXT 그대로 담아서 사용
+   - 데이터 형식은 주로 JSON 사용(요즘은)
+   - POST,PUT,PATCH을 사용 가능!
+
+![](https://ifh.cc/g/uktYIz.png)  
+
+## HTTP 요청데이터 -GET 쿼리 파라미터
+username=hello  
+age=20  
+을 전달해보자(메세지 바디없이 URL의 쿼리파라미터를 사용해서 데이터를 전달해보기)  
+
+`쿼리파라미터는 URL에 ?를 시작으로 보낼수있다. 추가 파라미터는 &로 구분하면 됨`  
+서버에서는 HttpservletRequest가 제공하는 다음 메서드를 통해 쿼리 파라미터를 편리하게 조회할 수 있다.  
+
+### 복수 파라미터에서 단일 파라미터 조회
+username=hello&username=kim과 같이 파라미터 이름은 하나인데 값이 중복이 되면?  
+request.getParameter() 는 하나의 파라미터 이름에 대해서 단 하나의 값만 있을때 사용해야한다. 지금처럼 중복일 때는 request.getParameterValues()를 사용해야한다.  
+참고로 이렇게 중복일때 request.getParameter()를 사용하면 request.getParameterValues()의 첫번째값을 반환  
+
+![](https://ifh.cc/g/iESEaS.jpg)  
+
+## HTTP 요청 데이터-POST HTML Form
+HTML의 Form을 사용해서 클라이언트에서 서버로 데이터를 전송하는 방법
+- 주로 회원가입, 상품 주문 등에서 사용하는 방식
+
+특징  
+* content-type:application/x-www-form-urlencoded
+* 메세지 바디에 쿼리 파라미터 형식으로 데이터를 전달함. username=hello&age=20  
+![](https://ifh.cc/g/1iJT0Q.png)  
+
+## HTTP 요청 데이터-API 메세지 바디-단순 텍스트
+* HTTP message body에 데이터를 직접 담아서 요청
+  - HTTP,API에서 주로 사용, JSON,XML,TEXT 
+  - 데이터 형식은 주로 JSON 사용(요즘에는)
+  - POST,PUT,PATCH
+
+* 먼저 가장 단순한 텍스트 메세지를 HTTP 메세지 바디에 담아서 전송하고,읽어봄
+* HTTP 메세지 바디의 데이터를 InputStream을 사용해서 직접 읽을수 있다. 
+
+
