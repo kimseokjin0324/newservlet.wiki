@@ -88,4 +88,16 @@ HTTP API에서 주로 사용하는 JSON 형식으로 데이터를 전달
 > 참고  
 > JSON 결과를 파싱해서 사용할 수 있는 자바 객체로 변환하려면 Jackson,Gson같은 JSON 변환라이브러리를 추가해서 사용해야한다.  
 스프링 부트로 Spring MVC를 선택하면 기본으로 Jackson 라브라리 ObjectMapper를 함께 제공
+
 ## HttpServletResponse-기본 사용법
+### HttpServletResponse 역할
+HTTP 응답 메세지 생성
+* HTTP 응답코드 지정
+* 헤더 생성
+* 바디 생성
+
+> 편의기능 제공  
+> * Context-Type,쿠키,Redirect
+
+***
+
