@@ -113,3 +113,10 @@ HTTP 응답 메세지는 아래 내용을 담아서 전달함
 HTTP 응답으로 JSON을 반환할 때는 cotent-type을 application/json으로 지정해야함  
 Jackson 라이브러리가 제공하는 objectMapper.writeValueAsString()를 사용하면 객체를 JSON문자로 변경할 수 있다.
 
+### 템플릿 엔진으로
+* 서블릿과 자바코드만으로 HTML을 만들엇음-> 서블릿덕분에 동적으로 원하는 HTML을 마음껏 만들수 있음  but 정적인 HTML 문서라면 화면이 계속 달라지는 회원의 저장 결과라던가, 회원 목록 같은 동적인 HTML을 만드는 일은 불가능 할 것같음
+* 코드에서 보듯이 매우 복잡하고 비효율적임, 자바 코드로 HTML을 만드는것 보다 HTML 문서에 동적으로 변경해야하는 부분만 자바 코드를 넣을 수 있다면 더 효율적임
+-> 템플릿 엔진이 나온 이유
+
+* 템플릿 엔진을 사용하면 HTML 문서에서 필요한 곳만 코드를 적용해서 동적으로 변경할수 있음
+템플릿 엔진의 예) Thymeleaf,JSP,Freemarker,Velocity등 (최근에는 JSP보다 Thymeleafe를 많이 사용)
