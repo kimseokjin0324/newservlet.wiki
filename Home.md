@@ -101,4 +101,15 @@ HTTP 응답 메세지 생성
 ![](https://ifh.cc/g/inyVPu.png)  
 
 ***
+## HTTP 응답 데이터- 단순 텍스트, HTML
+HTTP 응답 메세지는 아래 내용을 담아서 전달함
+* 단순 텍스트 응답
+  - 앞에서 살펴봄(writer.println("ok");)
+* HTML 응답
+* HTTP API-MessageBody JSON 응답
+
+
+## HTTP 응답 데이터- API JSON
+HTTP 응답으로 JSON을 반환할 때는 cotent-type을 application/json으로 지정해야함  
+Jackson 라이브러리가 제공하는 objectMapper.writeValueAsString()를 사용하면 객체를 JSON문자로 변경할 수 있다.
 
