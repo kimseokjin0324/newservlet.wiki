@@ -187,3 +187,14 @@ dispatcher.forward(): 다른 서블릿이나 JSP로 이동할 수 있는 기능.
 
 > redirect vs forward  
 > 리다이렉트는 실제 클라이언트(웹 브라우저)에 응답이 나갔다가, 클라이언트가 redirect 경로로 다시 요청한다. 따라서 클라이언트가 인지할 수 있고, URL 경로도 실제로 변경된다. 반면에 포워드는 서버 내부에서 일어나는 호출이기 때문에 클라이언트가 전혀 인지하지 못한다
+
+<%= request.getAttribute("member")%> 로 모델에 저장한 member 객체를 꺼낼 수 있지만, 너무
+복잡해진다.
+JSP는 ${} 문법을 제공하는데, 이 문법을 사용하면 request의 attribute에 담긴 데이터를 편리하게
+조회할 수 있다.
+
+모델에 담아둔 members를 JSP가 제공하는 taglib기능을 사용해서 반복하면서 출력했다.
+members 리스트에서 member 를 순서대로 꺼내서 item 변수에 담고, 출력하는 과정을 반복한다.
+<c:forEach> 이 기능을 사용하려면 다음과 같이 선언해야 한다.
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+JSP와 같은 뷰 템플릿은 이렇게 화면을 렌더링 하는데 특화된 다양한 기능을 제공한다
