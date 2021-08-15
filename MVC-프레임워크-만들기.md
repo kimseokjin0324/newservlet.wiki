@@ -1,0 +1,41 @@
+## 프론트 컨트롤러 패턴 소개
+![](https://ifh.cc/g/ip2rRc.png)  
+프론트 컨트롤러 도입 전: 클라이너트가 호출을하기위해서 공통로직을 깔고 컨트롤러를 각각 다 만들어야했음
+프론트 컨트롤러 도입 후: 공통로직을 하나만 만들고 각각 필요한 로직을 처리를하면됨
+
+### FontController 패턴 특징
+* 프론트 컨트롤러 서블릿 하나로 클라이언트의 요청을 받음
+* 프론트 컨트롤러가 요청에 맞는 컨트롤러를 찾아서 호출
+* 입구를 하나로 공통 처리 가능
+* 프론트 컨트롤러를 제외한 나머지 컨트롤러는 서블릿을 사용하지 않아도 됨
+
+### 스프링 웹 MVC와 프론트 컨트롤러
+스프링 웹 MVC의 핵심도 FrontController 스프링 웹 MVC의 DispatcherServlet이 FrontController 패턴으로 구현되어 있음
+
+## 프론트 컨트롤러 도입 -v1
+프론트 컨트롤러를 단계적으로 도입
+이번 목표는 기존 코드를 최대한 유지하면서, 프론트 컨트롤러를 도입하는 것
+구조를 맞춰두고 점진적으로 리펙토링 할것임
+![](https://ifh.cc/g/zvIfxw.png)  
+이번에는 컨트롤러를 interface로 만들거임
+서블릿과 비슷한 모양의 컨트롤러 인터페이스를 도입한다. 각 컨트롤러들은 이 인터페이스를 구현하면
+된다. 프론트 컨트롤러는 이 인터페이스를 호출해서 구현과 관계없이 로직의 일관성을 가져갈 수 있다.
+이제 이 인터페이스를 구현한 컨트롤러를 만들어보자. 지금 단계에서는 기존 로직을 최대한 유지하는게
+핵심이다
+
+### 프론트 컨트롤러 분석
+* urlPatterns
+
+urlPatterns = "/front-controller/v1/*" : /front-controller/v1 를 포함한 하위 모든 요청은 이 서블릿에서 받아들인다.  
+
+예) /front-controller/v1 , /front-controller/v1/a , /front-controller/v1/a/b  
+* controllerMap
+
+key: 매핑 URL  
+value: 호출될 컨트롤러  
+
+* service()  
+먼저 requestURI 를 조회해서 실제 호출할 컨트롤러를 controllerMap 에서 찾는다. 만약 없다면 404(SC_NOT_FOUND) 상태 코드를 반환한다.    
+컨트롤러를 찾고 controller.process(request, response); 을 호출해서 해당 컨트롤러를 실행한다.  
+* JSP
+JSP는 이전 MVC에서 사용했던 것을 그대로 사용한다
