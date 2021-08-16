@@ -63,3 +63,24 @@ JSP는 이전 MVC에서 사용했던 것을 그대로 사용한다
 ### ModelView
 지금까지 컨트롤러에서 서블릿에 종속적인 HttpServletRequest를 사용, 그리고 Model도 request.setAttribute()를 통해 데이터를 저장하고 뷰에 전달했다. 서블릿의 종속성을 제거하기 위해 Model을 직접 만들고, 추가로 View이름까지 전달하는 객체를 만들것임.  
 (이번 버전에는 컨트롤러에서 HttpServletRequest를 사용할 수 없다. 따라서 직접 request.setAttribute()를 호출할 수 도 없다. 따러 Model이 별도로 필요함)  
+## ControllerV3
+이 컨트롤러는 서블릿 기술을 전혀 사용하지 않는다. 따라서 구현이 매우 단순해지고, 테스트 코드 작성시
+테스트 하기 쉽다.
+HttpServletRequest가 제공하는 파라미터는 프론트 컨트롤러가 paramMap에 담아서 호출해주면 된다.
+응답 결과로 뷰 이름과 뷰에 전달할 Model 데이터를 포함하는 ModelView 객체를 반환하면 된다.
+
+## 뷰 리졸버
+MyView view= viewResolver(viewName)  
+컨트롤러가 반환한 논리 뷰 이름을 실제 물리 뷰 경로로 변경한다. 그리고 실제 물리 경로가 있는 MyView 객체를 반환한다.  
+* 논리 뷰 이름: members
+* 물리 뷰 경로: /WEB-INF/views/members.jsp
+
+view.render(mv.getModel(),request,response)  
+* 뷰 객체를 통해서 HTML 화면을 렌더링 한다.
+* 뷰 객체의 render()는 모델 정보도 함께 받는다.
+* JSP는 request.getAttribute()로 데이터를 조회하기 때문에, 모델의 데이터를 꺼내서 request.setAttribute()로 담아둔다.
+* JSP로 포워드 해서 JSP를 렌더링 한다.
+
+## 단순하고 실용적인 컨트롤러 -V4
+V3 컨트롤러는 서블릿 종속성을 제거하고 뷰 경로의 중복을 제거하는 등, 잘 설계된 컨트롤러임, but 컨트롤러 인터페이스를 구현하는 개발자 입장에서 항상 ModelView 객체를 생성하고 반환해야하는 부분이 조금은 번거로움, 좋은 프레임워크는 아키텍처도 중요하지만, 그와 더불어 실제 개발하는 개발자가 단순하고 편리하게 사용할 수 있어야 한다(실용성이 있어야함)  
+
