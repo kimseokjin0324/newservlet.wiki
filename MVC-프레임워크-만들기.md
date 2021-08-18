@@ -100,4 +100,25 @@ String viewName = controller.process(paramMap, model);
 MyView view = viewResolver(viewName);  
 컨트롤로가 직접 뷰의 논리 이름을 반환하므로 이 값을 사용해서 실제 물리 뷰를 찾을 수 있다  
 
+## 유연한 컨트롤러1-v5
+만약 ControllerV3, 어던개발자는 V4를 개발하고싶으면? 어떻게 해야할까->어댑터 패턴을 사용
 
+### 어댑터 패턴
+지금까지 개발한 컨트롤러는 한가지 방식의 컨트롤러 인터페이스만 사용할수 있다.  
+ControllerV3,ControllerV4는 완전히 다른 인터페이스이다. 어댑터 패턴을 사용해서 컨트롤러가 다양한 방식의 컨트롤러를 처리할 수 있도록 변경해야한다.  
+
+![](https://ifh.cc/g/i9A5Er.png)  
+* 핸들러 어댑터: 중간에 어댑터 역할을 하는 어댑터가 추가됨(이름이 핸들러 어댑터). 여기서 어댑터 역할을 해주는 덕분에 다양한 종류의 컨트롤러를 호출할 수 있다.
+* 핸들러: 컨트롤러의 이름을 더 넓은 범위인 핸들러로 변경, 이제 어댑터가 있기 때문에 꼭 컨트롤러의 개념 뿐만 아니라 어떠한 것이든 해당하는 종류의 어댑터만 있으면 다 처리할 수 있기 때문이다.
+
+### MyHandlerAdapter
+* boolean supports(Object handler)
+   - handler는 컨트롤러를 말함
+   - 어댑터가 해당 컨트롤러를 처리할 수 있는지 판단하는 메서드이다.
+* ModelView handle(HttpServletRequest request, HttpServletResponse response, Object handler)
+   - 어댑터는 실제 컨트롤러를 호출하고, 그 결과로 ModelView를 반환해야 한다.
+   - 실제 컨트롤러가 ModelView를 반환하지 못하면, 어댑터가 ModelView를 직접 생성해서라도 반환 해야한다.
+   - 이전에는 프론트 컨트롤러가 실제 컨트롤러를 호출했지만 이제 이 어댑터를 통해 실제 컨트롤러가 호출됨
+
+### 컨트롤러(Controller)-> 핸들러(Handler)
+이전에는 컨트롤러를 직접 매핑해서 사용했다. 그런데 이제는 어댑터를 사용하기 때문에, 컨트롤러 뿐만 아니라 어댑터가 지원하기만 하면, 어떤 것이라도 URL에 매핑해서 사용할 수 있다. 그래서 이름을 컨트롤러에서 더 넒은 범위의 핸들러로 변경했다
