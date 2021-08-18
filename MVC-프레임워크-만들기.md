@@ -84,3 +84,20 @@ view.render(mv.getModel(),request,response)
 ## 단순하고 실용적인 컨트롤러 -V4
 V3 컨트롤러는 서블릿 종속성을 제거하고 뷰 경로의 중복을 제거하는 등, 잘 설계된 컨트롤러임, but 컨트롤러 인터페이스를 구현하는 개발자 입장에서 항상 ModelView 객체를 생성하고 반환해야하는 부분이 조금은 번거로움, 좋은 프레임워크는 아키텍처도 중요하지만, 그와 더불어 실제 개발하는 개발자가 단순하고 편리하게 사용할 수 있어야 한다(실용성이 있어야함)  
 
+![](https://ifh.cc/g/a53s46.png)  
+
+이번 버전에는 인터페이스에 ModelView가 없다. model객체는 파라미터로 전달되기 때문에 그냥 사용하면됨, 결과로 뷰의 이름만 반환해주면된다.
+
+FrontControllerServletV4는 사실 이전 버전과 거의 동일  
+
+모델 객체 전달  
+Map<String, Object> model = new HashMap<>(); //추가  
+모델 객체를 프론트 컨트롤러에서 생성해서 넘겨준다. 컨트롤러에서 모델 객체에 값을 담으면 여기에  
+그대로 담겨있게 된다.  
+
+뷰의 논리 이름을 직접 반환  
+String viewName = controller.process(paramMap, model);  
+MyView view = viewResolver(viewName);  
+컨트롤로가 직접 뷰의 논리 이름을 반환하므로 이 값을 사용해서 실제 물리 뷰를 찾을 수 있다  
+
+
