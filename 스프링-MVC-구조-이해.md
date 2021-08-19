@@ -35,3 +35,60 @@ org.springframework.web.servlet.DispatcherServlet
 * FrameworkServlet.service()를 시작으로 여러 매서드가 호출되면서 DispatcherServlet.doDispatch()가 호출
 
 ![](https://ifh.cc/g/dJYgby.jpg)  
+
+## 핸들러 매핑과 핸들러 어댑터
+핸들러 매핑과 핸들러 어댑터가 어떤 것들이 어떻게 사용되는지 알아볼려고한다.
+지금은 전혀 사용하지 않지만 과거에 주로 사용했던 스프링이 제공하는 간단한 컨트롤러로 핸들러 매핑과 어댑터를 이해해볼려고함
+
+![](https://ifh.cc/g/jk2ujE.png)  
+
+![](https://ifh.cc/g/IHcqap.png)  
+* HandlerMapping(핸들러 매핑)
+   - 핸들러 매핑에서 이 컨트롤러를 찾을 수 있어야 한다
+   - 예) 스프링 빈의 이름으로 핸들러를 찾을 수 있는 핸들러 매핑이 필요함
+* HandelerAdapter(핸들러 어댑터)
+   - 핸들러 매핑을 통해 찾은 핸들러를 실행할 수 있는 핸들러 어댑터가 필요하다.
+   - 예) Controller 인터페이스를 실행할 수 있는 핸들러 어댑터를 찾고 실행해야한다.
+
+스프링은 이미 필요한 핸들러 매핑과 핸들러 어댑터를 대부분 구현을 해둠. 개발자가 직접 핸들러 매핑과 핸들러 어댑터를 만드는 일은 거의 없다.
+
+![](https://ifh.cc/g/rnhLze.png)  
+
+### 1. 핸들러 매핑으로 핸들러 조회
+1. HandlerMapping을 순서대로 실행해서 핸들러를 찾는다.
+2. 이 경우 빈 이름으로 핸들러를 찾아야 하기 대문에 이름 그대로 빈 이름으로 핸들러를 찾아주는 BeanNameUrlHandlerMapping가 실행에 성공하고 핸드러인 OldController를 반환한다.
+
+### 2. 핸들러 어댑터 조회
+1. HandlerAdapter의 supports()를 순서대로 호출한다.
+2. SimpleControllerHandlerAdapter가 Controller 인터페이스를 지원하므로 대상이 된다.
+
+### 3.핸들러 어댑터 실행
+1. 디스패처 서블릿이 조회한 SimpleControllerHandlerAdapter를 실행하면서 핸들러 정보도 함께 넘겨준다.
+2. SimpleControllerHandlerAdapter는 핸들러인 OldController를 내부에서 실행하고 그 결과를 반환함.
+
+### 정리-OldController-핸들러매핑,어댑터
+OldController를 실행하면서 사용된 객체는  
+HandlerMapping은 BeanNameUrlHandlerMapping  
+HandlerAdapter는 SimpleControllerHandlerAdapter이다.
+
+## HttpRequestHandler
+핸들러 매핑과, 어댑터를 더 잘 이해하기 위해 Controller 인터페이스가 아닌 다른 핸들러를 알아볼려고함  
+HttpRequestHandler 핸들러(컨트롤러)는 서블릿과 가장 유사한 형태의 핸들러이다.
+
+### 1. 핸들러 매핑으로 핸들러 조회
+1. HandelrMapping을 순서대로 실행, 핸들러를 찾는다.
+2. 이 경우 빈 이름으로 핸들러를 찾아야 하기 때문에 이름 그대로 빈 이름으로 핸들러를 찾아주는 BeanNameUrlHandlerMapping가 실행에 성공하고 핸들러인 MyHttpRequestHandler를 반환함
+
+### 2. 핸들러 어댑터 조회
+1. HandlerAdapter의 supports()를 순서대로 호출
+2. HttpRequestHandlerAdapter가 HttpRequestHandler 인터페이스를 지원하므로 대상이 된다.
+
+### 3. 핸들러 어댑터 실행
+1. 디스패처 서블릿이 조회한 HttpRequestHandlerAdapter를 실행하면서 핸들러 정보도 함께 넘겨줌
+2. HttpRequestHandlerAdapter는 핸들러인 MyHttpRequestHandler를 내부에서 실행하고 그 결과를 반환
+
+### 정리-MyHttpRequestHandler 핸들러매핑,어댑터
+MyHttpRequestHandler를 실행하면서 사용된 객체는  
+HandlerMapping 은 BeanNameUrlHandlerMapping  
+HandlerAdapter는 HttpRequestHandlerAdapter이다. 
+
