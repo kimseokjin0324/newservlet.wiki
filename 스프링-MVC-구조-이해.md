@@ -92,3 +92,37 @@ MyHttpRequestHandler를 실행하면서 사용된 객체는
 HandlerMapping 은 BeanNameUrlHandlerMapping  
 HandlerAdapter는 HttpRequestHandlerAdapter이다. 
 
+## 뷰 리졸버
+이번에는 뷰 리졸버에 대해서 자세히 알아봄
+
+OldController-View 조회할 수 있도록 다음 코드를 추가  
+return new ModelAndView("new-form");  
+
+http://loclahost:8080/springmvc/old-controller를 실행하면 웹 브라우저에 Whitelabel Error Page가 나오고, 콘솔에 OldController.handleRequest가 출력됨  
+
+* application.properties에 다음코드를 추가
+   - spring.mvc.view.prefix=/WEB-INF/views/
+   - spring.mvc.view.suffix=.jsp
+
+### 뷰 리졸버-InternalResourceViewResolver
+스프링 부트는 InternalResourceViewResolver라는 뷰 리졸버를 자동으로 등록, 이때 application.properties에 등록한 spring.mvc.view.prefix, spring.mvc.views.suffix 설정 정보를 사용해서 등록함  
+
+실행을 하면 등록 폼이 정상적으로 출력됨을 확인할 수 있다.
+
+### 뷰 리졸버 동작 방식( 스프링 부트가 자동 등록하는 뷰 리졸버)
+> 1 = BeanNameViewResolver : 빈 이름으로 뷰를 찾아서 반환(예: 엑셀 파일 생성 기능에 사용)  
+> 2 = InternalResourceViewResolver : JSP를 처리할 수 있는 뷰를 반환
+
+* 1. 핸들러 어댑터 호출
+핸들러 어댑터를 통해 new-form 이라는 논리 뷰 이름을 획득
+* 2. ViewResolver 호출
+  - new-form 이라는 뷰 이름으로 viewResolver를 순서대로 호출
+  - BeannameViewResolver는 new-form이라는 이름의 스프링 빈으로 등록된 뷰를 찾아야 하는데 없음
+  - InternalResourceViewResolver가 호출됨
+* 3.InternalResourceViewResolver
+이 뷰 리졸버는 InternalResourceView를 반환
+* 4. 뷰-InternalResourceView
+InternalResourceView는 JSP처럼 포워드(forward())를 호출해서 처리할 수 있는 경우에 사용
+* 4. view.render()
+view.render()가 호출되고 InternalResourceView는 forward()를 사용해서 JSP를 실행 
+![](https://ifh.cc/g/dapNEA.png)  
